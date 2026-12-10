@@ -1,0 +1,186 @@
+# STUDENT GRADING SYSTEM — PROGRAM STRUCTURE
+
+```text
+STUDENT GRADING SYSTEM
+│
+├── 1. IMPORTS
+│   ├── datetime, date     → Date validation and age calculations
+│   ├── isfinite           → Validate finite numerical values
+│   ├── tabulate           → Generate formatted student tables
+│   ├── json               → Read and write persistent JSON data
+│   ├── clear_output       → Clear Jupyter Notebook output
+│   ├── Path               → Manage report folders and file paths
+│   ├── hashlib            → Generate module report identifiers
+│   └── re                 → Create safe report filenames
+│
+├── 2. HELPER FUNCTIONS
+│   │
+│   ├── determine_category(rounded_mark)
+│   │   └── Assign the university grade category
+│   │
+│   ├── round_to_category(score)
+│   │   ├── Find the nearest permitted university mark
+│   │   └── Round halfway values upwards
+│   │
+│   ├── get_valid_score(message)
+│   │   ├── Request an assessment score
+│   │   └── Validate that it is between 0 and 100
+│   │
+│   ├── calculate_overall_score(cw1, cw2, cw3, final_exam)
+│   │   └── Calculate grades using fixed 10/20/30/40 weights
+│   │
+│   ├── get_student_name()
+│   │   ├── Request the student's full name
+│   │   └── Validate and format the name
+│   │
+│   ├── calculate_student_age(birth_date)
+│   │   └── Calculate completed age from the birth date
+│   │
+│   ├── get_student_dob()
+│   │   ├── Validate date format and calendar date
+│   │   ├── Reject future dates
+│   │   └── Enforce the student age range of 16–100
+│   │
+│   ├── validate_student_record(line)
+│   │   ├── Validate one file-based student record
+│   │   ├── Accept three or seven fields
+│   │   └── Return validated student information
+│   │
+│   └── get_student_id(existing_ids)
+│       ├── Require exactly two ASCII digits
+│       ├── Reject duplicate IDs within the supplied collection
+│       └── Return None when 'end' is entered
+│
+├── 3. STANDARD STUDENT GRADING
+│   │
+│   └── main()
+│       ├── Register up to three students
+│       ├── Validate student information and scores
+│       ├── Calculate weighted overall grades
+│       ├── Round marks and determine categories
+│       ├── Sort student records by ID
+│       ├── Display a formatted results table
+│       └── Save results to students.txt
+│
+├── 4. ADVANCED FILE-BASED GRADING
+│   │
+│   └── advanced(filename)
+│       ├── Read records from StudentData.txt or another file
+│       ├── Skip empty lines and comment lines
+│       ├── Validate records using validate_student_record()
+│       ├── Accept three-field or seven-field records
+│       ├── Request four scores when records contain no marks
+│       ├── Reject duplicate IDs and invalid records
+│       ├── Calculate weighted grades and categories
+│       ├── Display sorted student results
+│       └── Save results to students.txt
+│
+├── 5. CUSTOM MODULE CONFIGURATION
+│   │
+│   ├── setup_module()
+│   │   ├── Request the university module name
+│   │   ├── Define assessment names and weights
+│   │   ├── Prevent duplicate assessment names
+│   │   ├── Validate assessment weights
+│   │   └── Require total assessment weight of 100%
+│   │
+│   ├── load_modules()
+│   │   └── Load saved module configurations from modules.json
+│   │
+│   ├── save_module(module_config)
+│   │   ├── Prevent duplicate module names
+│   │   └── Save configurations to modules.json
+│   │
+│   ├── select_module()
+│   │   ├── Display saved university modules
+│   │   ├── Validate the selected module number
+│   │   ├── Allow 'back' to cancel selection
+│   │   └── Return the selected module configuration
+│   │
+│   └── calculate_module_score(scores, module_config)
+│       ├── Match student scores to module assessments
+│       ├── Validate all assessment scores
+│       ├── Apply custom assessment weights
+│       └── Return the calculated overall mark
+│
+├── 6. PERSISTENT STUDENT STORAGE
+│   │
+│   ├── load_module_students()
+│   │   ├── Read module_students.json
+│   │   └── Return saved records grouped by module
+│   │
+│   ├── save_module_students(registry)
+│   │   ├── Receive the complete student registry
+│   │   └── Save records for all modules to JSON
+│   │
+│   └── save_module_report(module_name, students)
+│       ├── Sort students by ID
+│       ├── Generate a formatted results table
+│       ├── Create the module_reports directory
+│       ├── Generate a safe, identifiable report filename
+│       ├── Save an individual module text report
+│       └── Return the table and report file path
+│
+├── 7. STUDENT RECORD VIEWER
+│   │
+│   └── view_student_records()
+│       ├── Load saved modules and student records
+│       ├── Allow the user to select a module
+│       ├── Support 'back' to cancel selection
+│       ├── Retrieve students registered in that module
+│       ├── Sort student records by ID
+│       ├── Display a formatted results table
+│       └── Display records without modifying saved data
+│
+├── 8. APPLICATION MANAGEMENT MENU
+│   │
+│   └── module_menu()
+│       ├── 1. Select an existing module
+│       ├── 2. Create a new module
+│       ├── 3. Standard coursework → main()
+│       ├── 4. View saved records → view_student_records()
+│       ├── 5. Advanced coursework → advanced(filename)
+│       ├── 6. Exit application
+│       ├── Validate menu selections
+│       ├── Provide return-to-menu and exit options
+│       └── Return the selected module or None
+│
+├── 9. MAIN CUSTOM MODULE GRADING SYSTEM
+│   │
+│   └── grade_selected_module()
+│       ├── Open the module management menu
+│       ├── Select or create a custom module
+│       ├── Load previously registered students
+│       ├── Prevent duplicate IDs within the selected module
+│       ├── Validate student names and dates of birth
+│       ├── Verify student identity across different modules
+│       ├── Collect module-specific assessment scores
+│       ├── Calculate weighted grades using module weights
+│       ├── Determine rounded marks and grade categories
+│       ├── Save student records after each registration
+│       ├── Generate and update individual module reports
+│       ├── Allow additional student registrations
+│       ├── Display final results for the selected module
+│       └── Return to module management or exit
+│
+└── 10. APPLICATION EXECUTION
+    │
+    └── grade_selected_module()
+        └── Launch the complete Student Grading System
+```
+
+## PROGRAM EXECUTION SUMMARY
+
+The Student Grading System begins by importing the required Python libraries and defining reusable functions for validation, grade calculations, module configuration, persistent storage and reporting.
+
+The application supports three grading methods:
+
+1. **Standard grading:** Processes up to three students using fixed assessment weights.
+2. **Advanced grading:** Reads student information from a text file and generates grading results.
+3. **Custom module grading:** Allows users to create university modules with configurable assessment weights and permanently saved student records.
+
+The `module_menu()` function provides navigation between these features.
+
+The `grade_selected_module()` function coordinates custom-module student registration, identity verification, grade calculation, data storage and report generation.
+
+The final execution cell calls `grade_selected_module()` to start the application.

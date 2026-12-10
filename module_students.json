@@ -1,0 +1,44 @@
+{
+    "Python Programming": [
+        {
+            "Student_id": "01",
+            "Student_name": "Alex Morgan",
+            "Date_of_birth": "2002-03-15",
+            "Age": 24,
+            "Overall_score": 76.0,
+            "Rounded_mark": 75,
+            "Category": "First"
+        }
+    ],
+    "Database Systems": [
+        {
+            "Student_id": "01",
+            "Student_name": "Alex Morgan",
+            "Date_of_birth": "2002-03-15",
+            "Age": 24,
+            "Overall_score": 79.0,
+            "Rounded_mark": 78,
+            "Category": "First"
+        },
+        {
+            "Student_id": "06",
+            "Student_name": "Samuel Smith",
+            "Date_of_birth": "2006-05-12",
+            "Age": 20,
+            "Overall_score": 77.0,
+            "Rounded_mark": 78,
+            "Category": "First"
+        }
+    ],
+    "Computer Networks": [
+        {
+            "Student_id": "01",
+            "Student_name": "Alex Morgan",
+            "Date_of_birth": "2002-03-15",
+            "Age": 24,
+            "Overall_score": 70.0,
+            "Rounded_mark": 72,
+            "Category": "First"
+        }
+    ]
+}

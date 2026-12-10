@@ -1,0 +1,52 @@
+{
+    "Python Programming": {
+        "Module_name": "Python Programming",
+        "Component_count": 2,
+        "Components": [
+            {
+                "name": "Coursework",
+                "weight": 40.0
+            },
+            {
+                "name": "Final Exam",
+                "weight": 60.0
+            }
+        ]
+    },
+    "Database Systems": {
+        "Module_name": "Database Systems",
+        "Component_count": 3,
+        "Components": [
+            {
+                "name": "Practical Assignment",
+                "weight": 30.0
+            },
+            {
+                "name": "Database Project",
+                "weight": 40.0
+            },
+            {
+                "name": "Final Exam",
+                "weight": 30.0
+            }
+        ]
+    },
+    "Computer Networks": {
+        "Module_name": "Computer Networks",
+        "Component_count": 3,
+        "Components": [
+            {
+                "name": "Lab Exercises",
+                "weight": 25.0
+            },
+            {
+                "name": "Network Project",
+                "weight": 25.0
+            },
+            {
+                "name": "Final Assessment",
+                "weight": 50.0
+            }
+        ]
+    }
+}

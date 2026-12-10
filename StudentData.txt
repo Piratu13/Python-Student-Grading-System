@@ -1,0 +1,5 @@
+# SAMPLE STUDENT DATA - TEST FILE
+# ID,Full Name,Date of Birth,Coursework 1,Coursework 2,Coursework 3,Final Exam
+23,Alex Smith,2002-06-22,10,20,30,40
+03,John Brown,2000-01-15,65,65,65,65
+56,Emma Wilson,1998-09-10,90,85,78,92
